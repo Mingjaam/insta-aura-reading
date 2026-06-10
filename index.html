@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef6f1">
+    <title>내가 풍기는 분위기 분석 | Aura Reading</title>
+    <meta name="description" content="사진, 캡션, 댓글 분위기를 묶어 계정에서 풍기는 기운을 해석합니다.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="서비스 헤더">
+        <a class="brand-mark" href="#start" aria-label="Aura Reading 홈">
+          <span class="brand-dot"></span>
+          <span>Aura Reading</span>
+        </a>
+        <nav class="top-actions" aria-label="빠른 이동">
+          <a href="#report">리포트</a>
+          <a href="#pricing">가격</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="start">
+          <div class="hero-copy">
+            <span class="eyebrow">분위기 판독</span>
+            <h1>내가 풍기는 분위기 분석</h1>
+            <p>예쁘다보다 오래 남는, 당신만의 분위기.</p>
+            <form class="analysis-form" id="analysisForm">
+              <label for="handleInput">Instagram ID</label>
+              <div class="input-row">
+                <span>@</span>
+                <input id="handleInput" name="handle" type="text" inputmode="text" autocomplete="off" placeholder="your.id" minlength="2" required>
+                <button type="submit">분석 시작</button>
+              </div>
+            </form>
+            <div class="quick-stats" aria-label="분석 범위">
+              <span>댓글</span>
+              <span>DM</span>
+              <span>멘션</span>
+              <span>인사이트</span>
+            </div>
+          </div>
+
+          <div class="visual-stage" aria-label="분석 시각화">
+            <div class="device-frame">
+              <canvas id="analysisCanvas" width="520" height="520"></canvas>
+              <div class="metric-tile">
+                <span>분위기 농도</span>
+                <strong>9.1/10</strong>
+              </div>
+              <div class="feed-strip">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-panel" id="analysisPanel" aria-live="polite">
+          <div class="analysis-head">
+            <span class="eyebrow">LIVE ANALYSIS</span>
+            <h2 id="analysisTitle">계정 신호를 읽는 중</h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="scan-grid" id="scanGrid">
+            <div>프로필 공개 신호 확인</div>
+            <div>최근 게시물 반응 정렬</div>
+            <div>댓글 어조 분류</div>
+            <div>DM/멘션 교차 신호 계산</div>
+            <div>관계 패턴 모델링</div>
+            <div>리포트 카드 생성</div>
+          </div>
+        </section>
+
+        <section class="report-section" id="report">
+          <div class="report-summary">
+            <span class="eyebrow">RESULT</span>
+            <h2 id="reportTitle">당신은 편안하지만 어딘가 혼자 있는 느낌을 남깁니다</h2>
+            <p id="reportBody">따뜻한 색의 반응과 조용한 캡션이 함께 보입니다. 다가가기 쉽지만, 완전히 가까워지려면 시간이 필요한 분위기입니다.</p>
+            <div class="tag-row">
+              <span>차분함</span>
+              <span>은근한 외로움</span>
+              <span>따뜻한 거리</span>
+              <span>자연스러움</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            
+            <article class="result-card">
+              <span>첫 분위기</span>
+              <h3>조용한 편안함</h3>
+              <p>큰 자극보다 머무르게 하는 결이 강합니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>숨은 분위기</span>
+              <h3>작은 외로움</h3>
+              <p>밝아 보여도 혼자 정리하는 시간이 느껴집니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>잘 맞는 콘텐츠</span>
+              <h3>일상 기록</h3>
+              <p>과장된 컨셉보다 있는 그대로의 장면에서 분위기가 살아납니다.</p>
+            </article>
+          </div>
+
+          <div class="signal-board">
+            <h3>분석에 반영된 신호</h3>
+            <ul>
+              <li>게시물 시각 톤과 댓글 감정 매칭</li>
+              <li>캡션 길이와 여백감 분석</li>
+              <li>반응 높은 게시물의 분위기 단어 추출</li>
+              <li>프로필 문구의 첫인상 점수화</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pricing-panel" id="pricing">
+          <div>
+            <span class="eyebrow">UNLOCK</span>
+            <h2>전체 리포트 열기</h2>
+            <p>무료 결과는 핵심만 보여주고, 유료 리포트에서 후보, 근거, 변화, 공유 카드까지 확장합니다.</p>
+          </div>
+          <div class="price-card">
+            <span>오늘의 리포트</span>
+            <strong>단건 4,900원</strong>
+            <button id="copyButton" type="button">결과 문구 복사</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>window.SERVICE_CONFIG = {"title":"내가 풍기는 분위기 분석","brand":"Aura Reading","label":"분위기 판독","subtitle":"사진, 캡션, 댓글 분위기를 묶어 계정에서 풍기는 기운을 해석합니다.","hook":"예쁘다보다 오래 남는, 당신만의 분위기.","motif":"aura","primaryMetric":"분위기 농도","primaryValue":"9.1","scoreUnit":"/10","resultTitle":"당신은 편안하지만 어딘가 혼자 있는 느낌을 남깁니다","resultBody":"따뜻한 색의 반응과 조용한 캡션이 함께 보입니다. 다가가기 쉽지만, 완전히 가까워지려면 시간이 필요한 분위기입니다.","tags":["차분함","은근한 외로움","따뜻한 거리","자연스러움"],"signals":["게시물 시각 톤과 댓글 감정 매칭","캡션 길이와 여백감 분석","반응 높은 게시물의 분위기 단어 추출","프로필 문구의 첫인상 점수화"],"cards":[["첫 분위기","조용한 편안함","큰 자극보다 머무르게 하는 결이 강합니다."],["숨은 분위기","작은 외로움","밝아 보여도 혼자 정리하는 시간이 느껴집니다."],["잘 맞는 콘텐츠","일상 기록","과장된 컨셉보다 있는 그대로의 장면에서 분위기가 살아납니다."]]};</script>
+    <script src="./script.js"></script>
+  </body>
+</html>
